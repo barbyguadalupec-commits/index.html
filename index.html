@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentación MCP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#090d1b;color:#f4f6ff;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:25px;
+}
+.deck{
+  width:100%;max-width:1000px;min-height:570px;
+  background:linear-gradient(145deg,#151c35,#101329);
+  border:1px solid #343d65;border-radius:22px;
+  padding:55px;position:relative;overflow:hidden;
+  box-shadow:0 20px 70px #0008;
+}
+.slide{display:none;animation:appear .4s ease}
+.slide.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.tag{
+  color:#8f9bff;font-size:13px;
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:22px;
+}
+h1{font-size:clamp(38px,7vw,66px);line-height:1.1;margin-bottom:20px}
+h2{font-size:36px;margin-bottom:25px}
+h3{color:#aeb9ff;margin-bottom:12px}
+p{font-size:18px;line-height:1.7;color:#d0d5e8;margin-bottom:17px}
+.accent{color:#8d9aff}
+.subtitle{font-size:22px;color:#b9c4e9}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:17px;margin-top:25px
+}
+.card{
+  padding:22px;background:#202947;
+  border:1px solid #38456e;border-radius:15px
+}
+.card p{font-size:16px;margin:0}
+.icon{font-size:30px;margin-bottom:13px}
+.diagram{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:12px;margin:35px 0
+}
+.node{
+  background:#26345c;border:1px solid #8795ff;
+  padding:18px;border-radius:13px;text-align:center;
+  min-width:125px
+}
+.arrow{color:#9ba8ff;font-size:25px}
+ul{padding-left:25px}
+li{font-size:18px;line-height:1.9;color:#d0d5e8}
+.example{
+  background:#101a32;border-left:4px solid #8c9bff;
+  padding:20px;border-radius:9px;margin-top:20px
+}
+.controls{
+  position:absolute;bottom:25px;left:55px;right:55px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px
+}
+button{
+  border:0;border-radius:9px;padding:12px 22px;
+  background:#6678f5;color:white;font-size:15px;
+  cursor:pointer;font-weight:bold
+}
+button:hover{background:#8491ff}
+button:disabled{opacity:.35;cursor:not-allowed}
+.counter{color:#aab4d5;font-size:14px}
+.progress{
+  position:absolute;bottom:0;left:0;height:5px;
+  background:#7889ff;width:16.66%;transition:width .3s
+}
+.footer{color:#8591b7;font-size:13px;margin-top:25px}
+@media(max-width:600px){
+  body{padding:10px}
+  .deck{padding:30px 22px 90px;min-height:650px}
+  h2{font-size:29px}
+  p,li{font-size:16px}
+  .grid{grid-template-columns:1fr}
+  .controls{left:22px;right:22px;bottom:20px}
+}
+</style>
+</head>
+<body>
+
+<main class="deck">
+
+<section class="slide active">
+ <div class="tag">Tecnología e inteligencia artificial</div>
+ <h1>MODEL<br><span class="accent">CONTEXT</span><br>PROTOCOL</h1>
+ <p class="subtitle">MCP: conectando la inteligencia artificial con el mundo digital.</p>
+ <div class="example">
+  <h3>¿Qué aprenderemos?</h3>
+  <p>Qué es MCP, cómo funciona, sus componentes, ventajas y aplicaciones.</p>
+ </div>
+ <p class="footer">Presentación académica · 2026</p>
+</section>
+
+<section class="slide">
+ <div class="tag">01 · Concepto</div>
+ <h2>¿Qué es <span class="accent">MCP</span>?</h2>
+ <p>MCP significa <b>Model Context Protocol</b> o Protocolo de Contexto de Modelo.</p>
+ <p>Es un estándar abierto que permite conectar aplicaciones de inteligencia artificial con herramientas, datos y servicios externos de una manera organizada.</p>
+ <div class="grid">
+  <div class="card">
+   <div class="icon">🤖</div>
+   <h3>Inteligencia artificial</h3>
+   <p>Puede recibir información y utilizar herramientas externas.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🔗</div>
+   <h3>Conexión</h3>
+   <p>Facilita la comunicación entre aplicaciones y diferentes servicios.</p>
+  </div>
+ </div>
+ <div class="example">
+  <p><b>En palabras sencillas:</b> MCP funciona como un puente entre una IA y otras herramientas digitales.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="tag">02 · Funcionamiento</div>
+ <h2>¿Cómo funciona <span class="accent">MCP</span>?</h2>
+ <p>MCP organiza la comunicación mediante tres elementos principales:</p>
+ <div class="diagram">
+  <div class="node">🖥️<br><b>Host</b><br><small>Aplicación de IA</small></div>
+  <div class="arrow">↔</div>
+  <div class="node">⚙️<br><b>Cliente</b><br><small>Se comunica usando MCP</small></div>
+  <div class="arrow">↔</div>
+  <div class="node">🌐<br><b>Servidor</b><br><small>Ofrece datos y herramientas</small></div>
+ </div>
+ <div class="card">
+  <h3>Ejemplo</h3>
+  <p>Una persona solicita a una IA consultar información de una base de datos. La aplicación utiliza un servidor MCP para acceder a la información permitida y devolver el resultado.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="tag">03 · Componentes</div>
+ <h2>Componentes <span class="accent">principales</span></h2>
+ <div class="grid">
+  <div class="card">
+   <div class="icon">🛠️</div>
+   <h3>Tools (Herramientas)</h3>
+   <p>Permiten realizar acciones, como consultar información o ejecutar una operación.</p>
+  </div>
+  <div class="card">
+   <div class="icon">📚</div>
+   <h3>Resources (Recursos)</h3>
+   <p>Proporcionan información y datos para el contexto de la aplicación.</p>
+  </div>
+  <div class="card">
+   <div class="icon">💬</div>
+   <h3>Prompts (Indicaciones)</h3>
+   <p>Son plantillas de instrucciones reutilizables para orientar las tareas.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🔌</div>
+   <h3>Comunicación</h3>
+   <p>El protocolo establece cómo intercambian mensajes los clientes y servidores.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="tag">04 · Aplicaciones</div>
+ <h2>Ventajas y <span class="accent">usos de MCP</span></h2>
+ <div class="grid">
+  <div class="card">
+   <div class="icon">🔗</div>
+   <h3>Conectividad</h3>
+   <p>Facilita la conexión con diferentes herramientas y fuentes de información.</p>
+  </div>
+  <div class="card">
+   <div class="icon">⚡</div>
+   <h3>Organización</h3>
+   <p>Utiliza una forma estandarizada de comunicación.</p>
+  </div>
+  <div class="card">
+   <div class="icon">💻</div>
+   <h3>Automatización</h3>
+   <p>Permite que una IA utilice herramientas para realizar tareas autorizadas.</p>
+  </div>
+  <div class="card">
+   <div class="icon">📊</div>
+   <h3>Aplicaciones</h3>
+   <p>Puede utilizarse con bases de datos, archivos, servicios web y herramientas de desarrollo.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="tag">05 · Conclusión</div>
+ <h2>El futuro de la IA con <span class="accent">MCP</span></h2>
+ <p>MCP facilita que las aplicaciones de inteligencia artificial puedan conectarse con diferentes sistemas y herramientas.</p>
+ <p>Su importancia está en ofrecer una forma común de comunicación, haciendo más sencillo integrar datos y funciones externas.</p>
+ <div class="example">
+  <h3>Idea principal</h3>
+  <p>MCP conecta la inteligencia artificial con herramientas y datos para ampliar lo que puede hacer.</p>
+ </div>
+ <h3 style="margin-top:25px">¡Gracias por su atención!</h3>
+ <p class="footer">Fuente: Documentación oficial de Model Context Protocol.</p>
+</section>
+
+<div class="controls">
+ <button id="prev" onclick="move(-1)">← Anterior</button>
+ <span class="counter" id="counter">1 / 6</span>
+ <button id="next" onclick="move(1)">Siguiente →</button>
+</div>
+<div class="progress" id="progress"></div>
+
+</main>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+let current=0;
+
+function showSlide(){
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ document.getElementById('counter').textContent=
+  `${current+1} / ${slides.length}`;
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').disabled=current===slides.length-1;
+ document.getElementById('progress').style.width=
+  `${((current+1)/slides.length)*100}%`;
+}
+
+function move(direction){
+ current=Math.max(0,Math.min(slides.length-1,current+direction));
+ showSlide();
+}
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')move(1);
+ if(e.key==='ArrowLeft')move(-1);
+});
+
+showSlide();
+</script>
+</body>
+</html>
